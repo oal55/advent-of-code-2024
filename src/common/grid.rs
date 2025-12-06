@@ -6,7 +6,21 @@ pub struct Grid<T> {
     pub num_cols: i32,
 }
 
+pub struct GridIterator<'a, T> {
+    grid: &'a Grid<T>,
+    x: i32,
+    y: i32,
+}
+
 impl <T: std::cmp::PartialEq>Grid<T> {
+    pub fn enumerate_iter(&self) -> GridIterator<'_, T> {
+        GridIterator {
+            grid: self,
+            x: 0,
+            y: 0,
+        }
+    }
+
     pub fn new_from_cells(cells: Vec<Vec<T>>) -> Grid<T> {
         let (num_rows, num_cols) = (cells.len() as i32, cells[0].len() as i32);
         Grid{cells, num_rows, num_cols}
@@ -45,4 +59,26 @@ impl <T: std::cmp::PartialEq>Grid<T> {
     #[allow(dead_code)] // Exists for tests
     pub fn get_cells(&self) -> &Vec<Vec<T>> { &self.cells }
 
+}
+
+
+
+impl<'a, T: PartialEq + Clone + Copy> Iterator for GridIterator<'a, T> {
+    type Item = (Point, T);
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.y == self.grid.num_rows {
+            return None;
+        }
+        
+        let ret = self.grid.get(&Point { i:self.x, j: self.y });
+        let retx = self.x;
+        let rety = self.y;
+        self.x += 1;
+        if self.x >= self.grid.num_cols {
+            self.x = 0;
+            self.y += 1;
+        }
+        Some((Point{i: retx, j: rety}, ret.clone()))
+    }
 }
