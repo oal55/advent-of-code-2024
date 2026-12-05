@@ -53,7 +53,7 @@ impl <T: std::cmp::PartialEq>Grid<T> {
         if indices.len() != 1 {
             panic!("Expected to see find exactly one cell with target value. Found {:?}", {indices})
         }
-        return indices[0];
+        indices[0]
     }
 
     #[allow(dead_code)] // Exists for tests
@@ -79,6 +79,6 @@ impl<'a, T: PartialEq + Clone + Copy> Iterator for GridIterator<'a, T> {
             self.x = 0;
             self.y += 1;
         }
-        Some((Point{i: retx, j: rety}, ret.clone()))
+        Some((Point{i: retx, j: rety}, *ret))
     }
 }

@@ -43,7 +43,7 @@ pub fn run(file_path: &str) -> (u32, u32) {
     (quadrants.into_iter().product::<u32>(), 0) }
 
 fn parse_bot(line: &str) -> Bot {
-    let (_, [px,py,vx,vy]) = LINE_RE.captures(&line)
+    let (_, [px,py,vx,vy]) = LINE_RE.captures(line)
         .unwrap_or_else(|| panic!("Re doesn't match line: {line}"))
         .extract();
     Bot{

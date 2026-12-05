@@ -29,5 +29,5 @@ fn is_report_safe(mut nums: Peekable<impl Iterator<Item=i32>>) -> bool {
         }
         cur = next_elem;
     }
-    return true;
+    true
 }

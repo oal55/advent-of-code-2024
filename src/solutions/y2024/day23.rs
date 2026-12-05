@@ -6,7 +6,7 @@ pub fn run(file_path: &str) -> (usize, String) {
     let (adj_list, node_mapping) = build_adj_list(file_path);
 
     println!("Num nodes: {}", adj_list.len());
-    println!("Num edges: {}", adj_list.values().into_iter().map(|neighs| neighs.len()).sum::<usize>() / 2);
+    println!("Num edges: {}", adj_list.values().map(|neighs| neighs.len()).sum::<usize>() / 2);
 
     let cliques = cliques_3(&adj_list);
     

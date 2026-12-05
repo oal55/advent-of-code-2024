@@ -21,7 +21,7 @@ fn find_seeds(grid: &Grid<char>) -> Vec<Point> {
             if *cell != ROLL_OF_PAPER {
                 return false;
             }
-            paper_neighbors(&grid, p).len() < 4
+            paper_neighbors(grid, p).len() < 4
         })
         .map(|(p, _)| p)
         .collect()
@@ -35,8 +35,8 @@ fn sweep_grid(grid: &mut Grid<char>, seeds: &Vec<Point>) -> usize {
     while !q_paper_rolls.is_empty() {
         let p_cur = q_paper_rolls.pop_front().unwrap();
 
-        for neighbor in paper_neighbors(&grid, &p_cur) {
-            if paper_neighbors(&grid, &neighbor).len() < 4 {
+        for neighbor in paper_neighbors(grid, &p_cur) {
+            if paper_neighbors(grid, &neighbor).len() < 4 {
                 q_paper_rolls.push_back(neighbor);
                 grid.set(&neighbor, EMPTY_SPACE);
                 num_collected += 1;
@@ -50,7 +50,7 @@ fn paper_neighbors(grid: &Grid<char>, p: &Point) -> Vec<Point> {
     Direction::ALL_DIRS.iter().copied()
         .map(|d| *p + d)
         .filter(|neighbor| {
-            grid.contains(&neighbor) && (*grid.get(&neighbor) == ROLL_OF_PAPER)
+            grid.contains(neighbor) && (*grid.get(neighbor) == ROLL_OF_PAPER)
         })
         .collect::<Vec<_>>()
 }

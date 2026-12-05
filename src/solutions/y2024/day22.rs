@@ -6,7 +6,7 @@ const MASK: i64 = MOD - 1;
 const DIFF_MASK: u32 = 0x00FF_FFFF;
 
 pub fn run(file_path: &str) -> (i64, usize) {
-    let seeds = file_reader(file_path).lines().into_iter()
+    let seeds = file_reader(file_path).lines()
         .map(|l| l.unwrap().parse::<i64>().unwrap())
         .collect::<Vec<_>>();
     

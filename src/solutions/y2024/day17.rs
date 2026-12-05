@@ -43,7 +43,7 @@ fn find_good_a(instructions: &[Instruction], target_out: &[i64]) -> i64 {
     while let Some((a_prev, i_octal)) = search_q.pop_front() {
         for i in 0..8 {
             let a = (a_prev << 3) + i;
-            let cur_output = run_program(&mut State{a, b:0, c:0}, &instructions);
+            let cur_output = run_program(&mut State{a, b:0, c:0}, instructions);
             let subset_out = &target_out[(target_out.len() - i_octal as usize - 1)..];
             if cur_output == subset_out {
                 if cur_output.len() == target_out.len() {

@@ -52,7 +52,7 @@ fn execute_move(grid: &mut Grid<char>, robot_pos: Point, dir: Point) -> bool {
 fn try_move_left_right(grid: &mut Grid<char>, initial_pos: Point, dir: Point) -> bool {
     let maybe_next_pos = initial_pos + dir;
     let reverse_dir = -dir;
-    if let Some(empty_slot) = find_empty_slot_from(maybe_next_pos, &grid, dir) {
+    if let Some(empty_slot) = find_empty_slot_from(maybe_next_pos, grid, dir) {
         let mut cur_dst = empty_slot;
         while cur_dst != initial_pos {
             let next_dst = cur_dst + reverse_dir;
@@ -61,7 +61,7 @@ fn try_move_left_right(grid: &mut Grid<char>, initial_pos: Point, dir: Point) ->
         }
         return true;
     }
-    return false;
+    false
 }
 
 fn try_move_up_down(grid: &mut Grid<char>, initial_pos: Point, dir: Point) -> bool {
@@ -116,7 +116,7 @@ fn find_empty_slot_from(mut p: Point, grid: &Grid<char>, dir: Point) -> Option<P
         }
         p += dir;
     }
-    return None;
+    None
 }
 
 fn parse_file(file_path: &str) -> (Vec<Vec<char>>, Vec<Point>) {

@@ -4,7 +4,7 @@ use crate::common::{Direction, Grid, Point};
 use crate::common::io::read_file_as_2d_chars;
 
 pub fn run(file_path: &str) -> (i64, i64) {
-    let grid = Grid::new_from_cells(read_file_as_2d_chars(&file_path));
+    let grid = Grid::new_from_cells(read_file_as_2d_chars(file_path));
     let start = grid.find_single(&'^');
 
     let seen_points = walk_out_of_grid(&grid, &start);

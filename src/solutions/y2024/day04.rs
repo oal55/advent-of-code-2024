@@ -17,7 +17,7 @@ fn part1(grid: &Grid<char>) -> i64 {
     for direction in Direction::ALL_DIRS {
         let diffs :Vec<Point> =  once(zero).chain(repeat_n(direction, 3)).collect();
         res += x_locations.iter()
-            .filter(|&p| matches_at(&grid, *p, &word, &diffs))
+            .filter(|&p| matches_at(grid, *p, &word, &diffs))
             .count() as i64;
     }
     res
@@ -35,7 +35,7 @@ fn part2(grid: &Grid<char>) -> i64 {
     let mut res =0;
     for word in &words {
         res += a_locations.iter()
-            .filter(|&p| matches_at(&grid, *p, &word, &diffs))
+            .filter(|&p| matches_at(grid, *p, word, &diffs))
             .count() as i64;
     }
     res

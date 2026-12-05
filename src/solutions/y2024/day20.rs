@@ -19,8 +19,8 @@ fn count_good_cheats(grid: &Grid<char>, distance_to_goal: &HashMap<Point, i32>, 
         }
         let d_point = *distance_to_goal.get(&p).unwrap();
         for neighbor in manhattan_range(&p, cheat_duration).iter().filter(|n| grid.contains(n) && *grid.get(n) != '#') {
-            let d_neighbor = *distance_to_goal.get(&neighbor).unwrap();
-            if d_point >= p.d_manhattan(&neighbor) + d_neighbor + target_gain {
+            let d_neighbor = *distance_to_goal.get(neighbor).unwrap();
+            if d_point >= p.d_manhattan(neighbor) + d_neighbor + target_gain {
                 num_good_cheats += 1
             }
         }
@@ -42,7 +42,7 @@ fn distances_to_end(grid: &Grid<char>) -> HashMap<Point, i32> {
             .filter(|n| grid.contains(n) && *grid.get(n) != '#')
             .for_each(|n| { search_q.push_back((*n,  cur_dist + 1)); });
     }
-    return distances;
+    distances
 }
 
 fn manhattan_range(p: &Point, distance: i32) -> Vec<Point> {

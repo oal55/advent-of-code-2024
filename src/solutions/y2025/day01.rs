@@ -18,7 +18,7 @@ fn parse(line: &str) -> i64 {
         "R" => 1,
         _ => unreachable!("Bad sign {sign_str}")
     };
-    return sign * num.parse::<i64>().unwrap();
+    sign * num.parse::<i64>().unwrap()
 }
 
 fn turn_the_dial_and_shit(turns: &Vec<i64>) -> u64 {
