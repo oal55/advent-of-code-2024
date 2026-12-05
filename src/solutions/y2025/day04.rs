@@ -1,6 +1,6 @@
-use std::collections::{VecDeque};
+use std::collections::VecDeque;
 
-use crate::common::{Direction, Grid, Point, io::read_file_as_2d_chars};
+use crate::common::{io::read_file_as_2d_chars, Direction, Grid, Point};
 
 const ROLL_OF_PAPER: char = '@';
 const EMPTY_SPACE: char = '.';
@@ -27,7 +27,7 @@ fn find_seeds(grid: &Grid<char>) -> Vec<Point> {
         .collect()
 }
 
-fn sweep_grid(grid: &mut Grid<char>, seeds: &Vec<Point>) -> usize {
+fn sweep_grid(grid: &mut Grid<char>, seeds: &[Point]) -> usize {
     let mut q_paper_rolls: VecDeque<Point> = VecDeque::from_iter(seeds.iter().copied());
     seeds.iter().for_each(|p| grid.set(p, EMPTY_SPACE));
 
@@ -47,10 +47,10 @@ fn sweep_grid(grid: &mut Grid<char>, seeds: &Vec<Point>) -> usize {
 }
 
 fn paper_neighbors(grid: &Grid<char>, p: &Point) -> Vec<Point> {
-    Direction::ALL_DIRS.iter().copied()
+    Direction::ALL_DIRS
+        .iter()
+        .copied()
         .map(|d| *p + d)
-        .filter(|neighbor| {
-            grid.contains(neighbor) && (*grid.get(neighbor) == ROLL_OF_PAPER)
-        })
+        .filter(|neighbor| grid.contains(neighbor) && (*grid.get(neighbor) == ROLL_OF_PAPER))
         .collect::<Vec<_>>()
 }

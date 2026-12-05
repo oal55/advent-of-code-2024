@@ -1,13 +1,11 @@
 use crate::common::io::read_file;
 
-pub fn run(file_path: &str) -> (u64, u64) {    
-    let nums: Vec<_> = read_file(file_path).lines()
-        .map(parse)
-        .collect();
+pub fn run(file_path: &str) -> (u64, u64) {
+    let nums: Vec<_> = read_file(file_path).lines().map(parse).collect();
 
     (
         turn_the_dial_and_shit(&nums),
-        turn_the_dial_and_shit_2(&nums)
+        turn_the_dial_and_shit_2(&nums),
     )
 }
 
@@ -16,12 +14,12 @@ fn parse(line: &str) -> i64 {
     let sign = match sign_str {
         "L" => -1,
         "R" => 1,
-        _ => unreachable!("Bad sign {sign_str}")
+        _ => unreachable!("Bad sign {sign_str}"),
     };
     sign * num.parse::<i64>().unwrap()
 }
 
-fn turn_the_dial_and_shit(turns: &Vec<i64>) -> u64 {
+fn turn_the_dial_and_shit(turns: &[i64]) -> u64 {
     let mut num_zeros = 0;
     let mut dial_position = 50;
     for turn in turns {
@@ -33,7 +31,7 @@ fn turn_the_dial_and_shit(turns: &Vec<i64>) -> u64 {
     num_zeros
 }
 
-fn turn_the_dial_and_shit_2(turns: &Vec<i64>) -> u64 {
+fn turn_the_dial_and_shit_2(turns: &[i64]) -> u64 {
     let mut num_zeros = 0;
     let mut dial_position: i64 = 50;
     for turn in turns.iter() {
@@ -52,7 +50,7 @@ fn turn_the_dial_and_shit_2(turns: &Vec<i64>) -> u64 {
         // We may have crossed zeros on either side
         // -99 -> -103 or 95 -> 105
         num_zeros += (turned_raw.abs() / 100) as u64;
-        
+
         dial_position = turned_raw % 100;
     }
     num_zeros

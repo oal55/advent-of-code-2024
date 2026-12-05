@@ -1,20 +1,22 @@
 use crate::common::io::read_file;
 
 pub fn run(file_path: &str) -> (u64, u64) {
-    let lines = read_file(file_path).lines().map(|l| l.to_string()).collect::<Vec<_>>();
+    let lines = read_file(file_path)
+        .lines()
+        .map(|l| l.to_string())
+        .collect::<Vec<_>>();
 
-    let fi = lines.iter()
-        .map(|line| make_num(line, 2))
-        .sum();
-    let se = lines.iter()
-        .map(|line| make_num(line, 12))
-        .sum();
+    let fi = lines.iter().map(|line| make_num(line, 2)).sum();
+    let se = lines.iter().map(|line| make_num(line, 12)).sum();
 
     (fi, se)
 }
 
 fn make_num(line: &str, num_digits_to_pick: usize) -> u64 {
-    let digits = line.chars().map(|c| c.to_digit(10).unwrap() as u64).collect::<Vec<_>>();
+    let digits = line
+        .chars()
+        .map(|c| c.to_digit(10).unwrap() as u64)
+        .collect::<Vec<_>>();
     let mut res = 0;
 
     let mut lo = 0;
@@ -28,7 +30,7 @@ fn make_num(line: &str, num_digits_to_pick: usize) -> u64 {
         hi += 1;
         lo += i_max + 1;
     }
-    // println!("res: {res}");    
+    // println!("res: {res}");
     res
 }
 
