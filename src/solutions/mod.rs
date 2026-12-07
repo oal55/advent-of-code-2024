@@ -35,6 +35,7 @@ use y2025::day04 as run_2025_day_04;
 use y2026::day01 as run_2026_day_01;
 use y2026::day02 as run_2026_day_02;
 use y2026::day03 as run_2026_day_03;
+use y2026::day04 as run_2026_day_04;
 
 type SolutionFunction<T, V> = fn(filename: &str) -> (T, V);
 type DisplayFunction = Box<dyn Fn(&str) -> (String, String)>;
@@ -79,6 +80,7 @@ pub fn get_solution_function(year: u32, day: u32) -> DisplayFunction {
             1 => wrap(run_2026_day_01),
             2 => wrap(run_2026_day_02),
             3 => wrap(run_2026_day_03),
+            4 => wrap(run_2026_day_04),
             _ => panic!("Bad day in year {year}: {day}"),
         },
         _ => panic!("Bad year"),
