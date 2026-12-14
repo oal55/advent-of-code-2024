@@ -1,0 +1,3 @@
+# Allow chains, call args, struct literals etc. to stay on one line up to max_width (100)
+# rather than rustfmt's smaller per-construct defaults (e.g. 60 for chains and calls).
+use_small_heuristics = "Max"
