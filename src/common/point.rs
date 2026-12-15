@@ -63,6 +63,10 @@ impl Point {
         Self { i: self.i * scalar, j: self.j * scalar }
     }
 
+    pub fn div(&self, scalar: i32) -> Self {
+        Self { i: self.i / scalar, j: self.j / scalar }
+    }
+
     pub fn d_manhattan(&self, other: &Self) -> i32 {
         (self.i - other.i).abs() + (self.j - other.j).abs()
     }
