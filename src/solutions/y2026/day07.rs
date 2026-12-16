@@ -1,7 +1,4 @@
-use std::{
-    collections::{HashMap, VecDeque},
-    ops::Add,
-};
+use std::collections::{HashMap, VecDeque};
 
 use crate::{
     common::{io::read_file, Point},
@@ -12,34 +9,34 @@ type Graph = HashMap<String, Vec<String>>;
 type Resolvers = HashMap<String, Resolver>;
 type Indegrees = HashMap<String, i32>;
 
-pub struct Labeler<'a> {
-    labels: Vec<&'a str>,         // id -> label
-    ids: HashMap<&'a str, usize>, // label -> id
-}
+// pub struct Labeler<'a> {
+//     labels: Vec<&'a str>,         // id -> label
+//     ids: HashMap<&'a str, usize>, // label -> id
+// }
 
-impl<'a> Labeler<'a> {
-    pub fn new() -> Self {
-        Self { labels: Vec::new(), ids: HashMap::new() }
-    }
+// impl<'a> Labeler<'a> {
+//     pub fn new() -> Self {
+//         Self { labels: Vec::new(), ids: HashMap::new() }
+//     }
 
-    fn intern(&mut self, label: &'a str) -> usize {
-        match self.ids.get(label) {
-            Some(node_id) => *node_id,
-            None => {
-                let new_node_id = self.labels.len();
-                self.ids.insert(label, new_node_id);
-                self.labels.push(label);
-                new_node_id
-            }
-        }
-    }
-    fn label(&self, id: usize) -> &str {
-        return &self.labels[id];
-    }
-    fn id(&self, label: &str) -> usize {
-        self.ids.get(label).copied().unwrap()
-    }
-}
+//     fn intern(&mut self, label: &'a str) -> usize {
+//         match self.ids.get(label) {
+//             Some(node_id) => *node_id,
+//             None => {
+//                 let new_node_id = self.labels.len();
+//                 self.ids.insert(label, new_node_id);
+//                 self.labels.push(label);
+//                 new_node_id
+//             }
+//         }
+//     }
+//     fn label(&self, id: usize) -> &str {
+//         return &self.labels[id];
+//     }
+//     fn id(&self, label: &str) -> usize {
+//         self.ids.get(label).copied().unwrap()
+//     }
+// }
 
 pub fn run(file_path: &str) -> (usize, usize) {
     let input_text = read_file(file_path);
