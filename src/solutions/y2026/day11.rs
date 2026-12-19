@@ -60,18 +60,13 @@ fn intersect(p: &Range, q: &Range) -> Option<Range> {
 
 fn merge_ranges(ranges: &mut Vec<Range>) {
     ranges.sort_by_key(|r| r.start);
-    let mut i_write = 0;
-    for i in 0..ranges.len() {
-        let cur = ranges[i];
-        let last = &mut ranges[i_write];
-        if last.end >= cur.start {
+    ranges.dedup_by(|cur, last| {
+        let drop = last.end >= cur.start;
+        if drop {
             last.end = cur.end.max(last.end);
-        } else {
-            i_write += 1;
-            ranges[i_write] = cur;
         }
-    }
-    ranges.truncate(i_write + 1);
+        drop
+    });
 }
 
 fn parse_instruction(line: &str) -> (Operation, Condition) {
