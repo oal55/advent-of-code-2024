@@ -7,10 +7,7 @@ const DISPLAY_LIMIT: u64 = 10_000;
 
 pub fn run(file_path: &str) -> (u64, u64) {
     let input_text = read_file(file_path);
-    let keys = input_text
-        .split_whitespace()
-        .map(|s| s.parse::<Key>().unwrap())
-        .collect::<Vec<_>>();
+    let keys = input_text.split_whitespace().map(|s| s.parse::<Key>().unwrap()).collect::<Vec<_>>();
 
     count_nums(&keys)
 }
@@ -39,9 +36,7 @@ fn count_nums(keys: &[Key]) -> (u64, u64) {
         (0..DISPLAY_LIMIT)
             .filter(|&n| reachable_nums[n as usize].is_some_and(|num_presses| num_presses <= 3))
             .sum(),
-        (0..DISPLAY_LIMIT)
-            .filter(|&n| reachable_nums[n as usize].is_some())
-            .sum(),
+        (0..DISPLAY_LIMIT).filter(|&n| reachable_nums[n as usize].is_some()).sum(),
     )
 }
 
@@ -95,10 +90,7 @@ impl FromStr for Key {
     type Err = ParseKeydErr;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let inner = s
-            .strip_prefix('[')
-            .and_then(|rest| rest.strip_suffix(']'))
-            .unwrap();
+        let inner = s.strip_prefix('[').and_then(|rest| rest.strip_suffix(']')).unwrap();
         let parse_num = |text: &str| text.parse::<u64>().unwrap();
 
         let res = match inner {
@@ -140,14 +132,7 @@ mod tests {
 
     #[test]
     fn test_octal() {
-        let test_cases = [
-            (0, 0),
-            (8, 10),
-            (257, 401),
-            (1024, 2000),
-            (123, 173),
-            (173, 255),
-        ];
+        let test_cases = [(0, 0), (8, 10), (257, 401), (1024, 2000), (123, 173), (173, 255)];
 
         for (input, expected) in test_cases {
             assert_eq!(to_octal(input), expected, "input: '{input}'");

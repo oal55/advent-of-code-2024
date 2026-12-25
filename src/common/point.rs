@@ -1,7 +1,7 @@
+use std::fmt;
 use std::ops::{Add, AddAssign, Neg, Sub, SubAssign};
-use std::{fmt, vec};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Ord, PartialOrd)] // How are these points ordered?
 pub struct Point {
     pub i: i32,
     pub j: i32,
@@ -71,8 +71,8 @@ impl Point {
         (self.i - other.i).abs() + (self.j - other.j).abs()
     }
 
-    pub fn neighbors(&self) -> Vec<Point> {
-        vec![
+    pub fn neighbors(&self) -> [Point; 4] {
+        [
             Point { i: self.i - 1, j: self.j },
             Point { i: self.i, j: self.j + 1 },
             Point { i: self.i + 1, j: self.j },

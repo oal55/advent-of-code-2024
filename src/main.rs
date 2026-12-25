@@ -10,10 +10,12 @@ mod expected;
 mod solutions;
 
 const INPUT_FILES_DIR_NAME: &str = "input-files";
+const DEFAULT_TIMING_RUNS: usize = 11;
 
 enum AocArgs {
     RunAll,
     RunDay(u32, String, bool), // (day_num, filepath, is_custom_input)
+    TimeDay(u32, usize),       // (day_num, runs)
 }
 
 fn main() {
@@ -33,7 +35,33 @@ fn main() {
             println!("  part1: {:width$}  part2: {}", part1, part2, width = 18);
             println!("  took - {:.2?}", duration);
         }
+        AocArgs::TimeDay(day, runs) => time_day(day, runs),
     }
+}
+
+fn time_day(day: u32, runs: usize) {
+    assert!(runs > 0, "Need at least one timing run.");
+    ensure_aoc_input_exists(2026, day);
+    let filepath = aoc_file_path(2026, day);
+
+    let results: Vec<_> = (0..runs).map(|_| run_day(2026, day, &filepath)).collect();
+    let (part1, part2, _) = &results[0];
+    assert!(
+        results.iter().all(|(p1, p2, _)| (p1, p2) == (part1, part2)),
+        "Answers changed between runs"
+    );
+
+    let mut durations: Vec<Duration> = results.iter().map(|&(_, _, d)| d).collect();
+    durations.sort();
+
+    println!("Day {day} ({runs} runs):");
+    println!("  part1: {:width$}  part2: {}", part1, part2, width = 18);
+    println!(
+        "  min {:.2?}  median {:.2?}  max {:.2?}",
+        durations[0],
+        durations[runs / 2],
+        durations[runs - 1]
+    );
 }
 
 fn run_all_days() {
@@ -124,6 +152,17 @@ impl AocArgs {
         let args: Vec<String> = env::args().collect();
         if args[1].as_str() == "all" {
             return Self::RunAll;
+        }
+        if args[1].as_str() == "time" {
+            let day = args
+                .get(2)
+                .expect("Usage: time <day> [runs]")
+                .parse::<u32>()
+                .expect("Malformed day argument.");
+            let runs = args
+                .get(3)
+                .map_or(DEFAULT_TIMING_RUNS, |r| r.parse().expect("Malformed runs argument."));
+            return Self::TimeDay(day, runs);
         }
 
         args.iter().for_each(|a| println!("arg: {a}"));

@@ -109,10 +109,8 @@ impl Operation {
 
     fn undo_on(&self, r: &Range) -> Range {
         match self {
-            Operation::ConstMinusAcc(cnst) => {
-                Range { start: cnst - (r.end - 1), end: cnst - r.start + 1 }
-            }
-            Operation::PlusEquals(cnst) => Range { start: r.start - cnst, end: r.end - cnst },
+            Operation::ConstMinusAcc(cnst) => Range::from(cnst - (r.end - 1)..cnst - r.start + 1),
+            Operation::PlusEquals(cnst) => Range::from(r.start - cnst..r.end - cnst),
         }
     }
 }
