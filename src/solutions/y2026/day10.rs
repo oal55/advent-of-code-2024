@@ -1,6 +1,6 @@
 use std::{
-    cmp::Reverse,
-    collections::{BinaryHeap, HashSet, VecDeque},
+    collections::{HashSet, VecDeque},
+    hash::{BuildHasherDefault, Hasher},
 };
 
 use crate::common::{io::read_file, Direction, Grid};
@@ -66,29 +66,38 @@ fn calc_broadcast(next: &[Vec<u16>; 4], dist: &[u16], init_bots: &[u16]) -> u64 
 
     let packed_s0 = state.pack(init_bots.iter().copied());
     let h0 = heuristic(packed_s0);
-    let mut seen = HashSet::new();
-    let mut q = BinaryHeap::from([Reverse((h0, h0, packed_s0))]);
-    while let Some(Reverse((f, h, cur_bots))) = q.pop() {
-        if !seen.insert(cur_bots) {
+    let mut seen = NiceHashSet::default();
+
+    let mut buckets: [Vec<(u128, u16)>; 3] = Default::default();
+    let mut f = h0 as usize;
+    buckets[f % 3].push((packed_s0, 0));
+
+    loop {
+        let Some((bots, g)) = buckets[f % 3].pop() else {
+            if buckets.iter().all(Vec::is_empty) {
+                panic!("We can't broadcast ourselves into a shelter");
+            }
+            f += 1;
+            continue;
+        };
+        if !seen.insert(bots) {
             continue;
         }
 
-        if h == 0 {
+        // meaning h is zero
+        if f == g as usize {
             return f as u64;
         }
-
-        let next_dist = f - h + 1;
+        let next_g = g + 1;
         for table in next {
-            let next_bots = state.pack(state.unpack(cur_bots).map(|pos| table[pos]));
-            if next_bots == cur_bots || seen.contains(&next_bots) {
+            let next_bots = state.pack(state.unpack(bots).map(|pos| table[pos]));
+            if next_bots == bots || seen.contains(&next_bots) {
                 continue;
             }
-            let next_h = heuristic(next_bots);
-            q.push(Reverse((next_h + next_dist, next_h, next_bots)));
+            let next_f = (heuristic(next_bots) + next_g) as usize;
+            buckets[next_f % 3].push((next_bots, next_g));
         }
     }
-
-    panic!("We can't broadcast ourselves into a shelter");
 }
 
 fn get_distances_from_shelters(next: &[Vec<u16>; 4], shelters: &[usize]) -> Vec<u16> {
@@ -109,6 +118,59 @@ fn get_distances_from_shelters(next: &[Vec<u16>; 4], shelters: &[usize]) -> Vec<
         }
     }
     distances
+}
+
+type NiceHashSet<T> = HashSet<T, BuildHasherDefault<FxHasher>>;
+// type FxHashMap<K, V> = HashMap<K, V, BuildHasherDefault<FxHasher>>;
+
+#[derive(Default)]
+struct FxHasher {
+    hash: u64,
+}
+
+impl Hasher for FxHasher {
+    fn finish(&self) -> u64 {
+        self.hash.rotate_left(26)
+    }
+
+    fn write(&mut self, bytes: &[u8]) {
+        self.write_usize(bytes.len());
+        let (chunks, remainder) = bytes.as_chunks::<8>();
+        for chunk in chunks {
+            self.write_u64(u64::from_ne_bytes(*chunk));
+        }
+
+        if !remainder.is_empty() {
+            let mut pad = [0u8; 8];
+            pad[..remainder.len()].copy_from_slice(remainder);
+            self.write_u64(u64::from_ne_bytes(pad));
+        }
+    }
+
+    fn write_u8(&mut self, i: u8) {
+        self.write_u64(i as u64)
+    }
+
+    fn write_u16(&mut self, i: u16) {
+        self.write_u64(i as u64)
+    }
+
+    fn write_u32(&mut self, i: u32) {
+        self.write_u64(i as u64)
+    }
+
+    fn write_u64(&mut self, i: u64) {
+        self.hash = (self.hash.rotate_left(5) ^ i).wrapping_mul(0x517cc1b727220a95);
+    }
+
+    fn write_u128(&mut self, i: u128) {
+        self.write_u64(i as u64);
+        self.write_u64((i >> 64) as u64);
+    }
+
+    fn write_usize(&mut self, i: usize) {
+        self.write_u64(i as u64);
+    }
 }
 
 #[cfg(test)]
